@@ -100,6 +100,9 @@ export async function createMerchantSheet(parsed) {
     img:    actor.img,
   });
 
+  // Tell Foundry to always open this actor with the merchant sheet
+  await actor.setFlag("core", "sheetClass", "merchant-sheet.MerchantSheet");
+
   // Open the merchant sheet
   const { MerchantSheet } = await import("/modules/merchant-sheet/scripts/sheet.js");
   const sheet = new MerchantSheet(actor);
