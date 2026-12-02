@@ -207,8 +207,8 @@ function extractShopItems(text, keys = ["Shop", "Shop Inventory", "Wares"]) {
     let customProps = null;
     if (custom) {
       customProps = {};
-      while (i < lines.length && /^\s{2,}-/.test(lines[i])) {
-        const propLine = lines[i].trim().replace(/^-\s*/, "");
+      while (i < lines.length && /^[\s\u00A0]{2,}-/.test(lines[i])) {
+        const propLine = lines[i].replace(/\u00A0/g, " ").trim().replace(/^-\s*/, "");
         i++;
         const colonIdx = propLine.indexOf(":");
         if (colonIdx === -1) continue;
@@ -230,7 +230,7 @@ function extractCustomItems(text, keys = ["Custom Items", "Custom"]) {
 
   const ITEM_TYPES = ["weapon","equipment","armor","armour","consumable","potion","tool","loot","treasure","feat","feature","spell"];
   const items = [];
-  const lines = raw.split("\n");
+  const lines = raw.split("\n").map(l => l.replace(/\u00A0/g, " "));
   let i = 0;
 
   while (i < lines.length) {
@@ -243,8 +243,8 @@ function extractCustomItems(text, keys = ["Custom Items", "Custom"]) {
 
     // Read indented sub-properties
     const props = {};
-    while (i < lines.length && /^\s{2,}-/.test(lines[i])) {
-      const propLine = lines[i].trim().replace(/^-\s*/, "");
+    while (i < lines.length && /^[\s\u00A0]{2,}-/.test(lines[i])) {
+      const propLine = lines[i].replace(/\u00A0/g, " ").trim().replace(/^-\s*/, "");
       i++;
       const colonIdx = propLine.indexOf(":");
       if (colonIdx === -1) continue;
